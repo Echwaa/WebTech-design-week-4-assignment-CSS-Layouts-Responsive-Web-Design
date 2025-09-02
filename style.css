@@ -1,0 +1,123 @@
+/* Basic Reset and Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Header */
+header {
+  background-color: #007acc;
+  color: white;
+  padding: 1rem;
+  text-align: center;
+}
+
+/* Navigation - Flexbox for horizontal alignment */
+nav ul {
+  display: flex;
+  background-color: #004080;
+  list-style: none;
+  justify-content: center;
+}
+nav ul li {
+  margin: 0 1rem;
+}
+nav ul li a {
+  color: white;
+  text-decoration: none;
+  padding: 1rem;
+  display: block;
+}
+nav ul li a:hover {
+  background-color: #0066cc;
+}
+
+/* Main layout using Grid */
+main {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 1rem;
+  padding: 1rem;
+  max-width: 1200px;
+  margin: 1rem auto;
+}
+
+/* Content and Sidebar inside grid */
+.content-area {
+  display: contents; /* to preserve grid areas */
+}
+.content-area article {
+  background: #f4f4f4;
+  padding: 1rem;
+}
+.sidebar {
+  background: #d0e0ff;
+  padding: 1rem;
+}
+
+/* Flexbox for cards inside a section */
+.cards-container {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.card {
+  background-color: #007acc;
+  color: white;
+  padding: 2rem;
+  flex: 1 1 30%;
+  text-align: center;
+  border-radius: 5px;
+}
+
+/* Footer */
+footer {
+  background-color: #004080;
+  color: white;
+  text-align: center;
+  padding: 1rem;
+  margin-top: 2rem;
+}
+
+/* Responsive Breakpoints */
+
+/* Tablets */
+@media (max-width: 768px) {
+  main {
+    grid-template-columns: 1fr; /* stack content and sidebar vertically */
+  }
+  .cards-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  .card {
+    flex: 1 1 80%;
+  }
+  nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+  nav ul li {
+    margin: 0.5rem 0;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  header h1 {
+    font-size: 1.5rem;
+  }
+  nav ul li a {
+    padding: 0.5rem;
+  }
+  .card {
+    flex: 1 1 100%;
+  }
+}
